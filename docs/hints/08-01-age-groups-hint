@@ -1,0 +1,12 @@
+Put each customer in a decade with CASE, then count the customers in each group:
+
+CASE
+  WHEN age >= 90 THEN '90s'
+  WHEN age >= 80 THEN '80s'
+  ...
+  ELSE 'Unknown'
+END AS age
+
+Start from the oldest group, since CASE stops at the first match. Customers with a missing age fall through to ELSE.
+
+GROUP BY 1 groups by the first column in the SELECT.

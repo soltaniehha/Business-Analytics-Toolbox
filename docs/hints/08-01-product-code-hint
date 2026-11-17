@@ -1,0 +1,3 @@
+How many article_id values does one product_code have?
+
+Group by product_code, count the distinct article_id values in each group, and sort by that count, largest first.

@@ -1,0 +1,3 @@
+The purchases are in transactions_sample, not in customers. Each row there is one purchase.
+
+Join customers to transactions_sample on customer_id and filter on age and club_member_status in WHERE. Then count the rows per customer and keep the counts above 2 with HAVING.

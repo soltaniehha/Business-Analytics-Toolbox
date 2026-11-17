@@ -1,0 +1,9 @@
+The window has three parts:
+
+SUM(price) OVER (
+  PARTITION BY ...   -- restart the total at each new date
+  ORDER BY ...       -- the order to add the rows up in
+  ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+)
+
+The last line is the frame: add up every row from the start of the day through the current one.

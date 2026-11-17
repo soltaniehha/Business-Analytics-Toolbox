@@ -1,0 +1,10 @@
+Count the rows with COUNT(*), then add one COUNT(DISTINCT column) per column, all in the same SELECT:
+
+SELECT
+  COUNT(*) AS n_rows,
+  COUNT(DISTINCT article_id) AS article_id,
+  COUNT(DISTINCT product_code) AS product_code,
+  ...
+FROM h_and_m.articles
+
+The preview of articles at the top of the notebook shows the column names. Most come in number/name pairs.

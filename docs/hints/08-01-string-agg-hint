@@ -1,0 +1,5 @@
+In the previous result, look for the columns with more than one distinct value. Those are the ones worth showing.
+
+STRING_AGG(DISTINCT column) puts the distinct values of a column into one comma-separated string. It only takes strings, so cast the numeric columns first:
+
+STRING_AGG(DISTINCT CAST(column AS STRING))

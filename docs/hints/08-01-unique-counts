@@ -1,0 +1,24 @@
+%%bigquery
+SELECT
+  COUNT(*) AS n_rows,
+  COUNT(DISTINCT article_id) AS article_id,
+  COUNT(DISTINCT product_code) AS product_code,
+  COUNT(DISTINCT prod_name) AS prod_name,
+  COUNT(DISTINCT product_type_no) AS product_type_no,
+  COUNT(DISTINCT product_type_name) AS product_type_name,
+  COUNT(DISTINCT product_group_name) AS product_group_name,
+  COUNT(DISTINCT graphical_appearance_no) AS graphical_appearance_no,
+  COUNT(DISTINCT graphical_appearance_name) AS graphical_appearance_name,
+  COUNT(DISTINCT colour_group_code) AS colour_group_code,
+  COUNT(DISTINCT colour_group_name) AS colour_group_name,
+  COUNT(DISTINCT department_no) AS department_no,
+  COUNT(DISTINCT department_name) AS department_name,
+  COUNT(DISTINCT index_code) AS index_code,
+  COUNT(DISTINCT index_name) AS index_name,
+  COUNT(DISTINCT index_group_no) AS index_group_no,
+  COUNT(DISTINCT index_group_name) AS index_group_name,
+  COUNT(DISTINCT section_no) AS section_no,
+  COUNT(DISTINCT section_name) AS section_name,
+  COUNT(DISTINCT garment_group_no) AS garment_group_no,
+  COUNT(DISTINCT garment_group_name) AS garment_group_name
+FROM h_and_m.articles

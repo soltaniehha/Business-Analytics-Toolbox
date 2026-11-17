@@ -1,0 +1,3 @@
+%%bigquery
+SELECT MIN(t_dat) AS first_date, MAX(t_dat) AS latest_date
+FROM h_and_m.transactions_sample

@@ -1,0 +1,11 @@
+%%bigquery
+SELECT product_group_name, sum(price) revenue FROM
+(
+  SELECT A.*, B.product_group_name
+  FROM h_and_m.transactions_sample A
+  LEFT JOIN h_and_m.articles B
+  USING(article_id)
+)
+GROUP BY product_group_name
+ORDER BY revenue DESC
+LIMIT 5

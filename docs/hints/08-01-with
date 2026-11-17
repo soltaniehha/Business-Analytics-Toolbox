@@ -1,0 +1,9 @@
+%%bigquery
+WITH CustomerSpending AS (
+  SELECT customer_id, SUM(price) AS total_spending
+  FROM h_and_m.transactions_sample
+  GROUP BY customer_id
+)
+SELECT customer_id, total_spending
+FROM CustomerSpending
+WHERE total_spending > 0.1;

@@ -1,0 +1,10 @@
+%%bigquery
+SELECT
+  STRING_AGG(DISTINCT prod_name) prod_name,
+  STRING_AGG(DISTINCT CAST(graphical_appearance_no AS STRING)) graphical_appearance_no,
+  STRING_AGG(DISTINCT graphical_appearance_name) graphical_appearance_name,
+  STRING_AGG(DISTINCT CAST(colour_group_code AS STRING)) colour_group_code,
+  STRING_AGG(DISTINCT colour_group_name) colour_group_name,
+  COUNT(DISTINCT detail_desc) AS n_detail_desc
+FROM h_and_m.articles
+WHERE product_code = 783707

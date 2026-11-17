@@ -1,0 +1,12 @@
+%%bigquery
+SELECT
+  t_dat,
+  article_id,
+  price,
+  SUM(price) OVER (
+    PARTITION BY t_dat
+    ORDER BY article_id
+    ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+  ) AS running_total
+FROM h_and_m.transactions_sample
+ORDER BY t_dat, running_total

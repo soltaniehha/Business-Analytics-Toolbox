@@ -1,0 +1,18 @@
+%%bigquery
+SELECT
+   CASE
+       WHEN age >= 90 THEN '90s'
+       WHEN age >= 80 THEN '80s'
+       WHEN age >= 70 THEN '70s'
+       WHEN age >= 60 THEN '60s'
+       WHEN age >= 50 THEN '50s'
+       WHEN age >= 40 THEN '40s'
+       WHEN age >= 30 THEN '30s'
+       WHEN age >= 20 THEN '20s'
+       WHEN age >= 10 THEN '10s'
+       ELSE 'Unknown'
+   END AS age,
+   count(*) AS n_customers
+FROM h_and_m.customers
+GROUP BY 1
+ORDER BY 1

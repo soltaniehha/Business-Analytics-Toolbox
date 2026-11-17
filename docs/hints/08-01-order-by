@@ -1,0 +1,6 @@
+%%bigquery
+SELECT article_id, SUM(price) AS total_sales
+FROM h_and_m.transactions_sample
+WHERE t_dat = '2019-01-24'
+GROUP BY article_id
+ORDER BY total_sales DESC;

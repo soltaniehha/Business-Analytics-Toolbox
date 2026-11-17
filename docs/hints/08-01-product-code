@@ -1,0 +1,9 @@
+%%bigquery
+SELECT
+  product_code, count(DISTINCT article_id) n_articles
+FROM h_and_m.articles
+GROUP BY product_code
+ORDER BY n_articles DESC
+
+-- One product_code covers many article_ids: each article is a variant
+-- (a colour or pattern) of the same product. The next questions show this for 783707.

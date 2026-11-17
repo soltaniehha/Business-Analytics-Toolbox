@@ -1,0 +1,8 @@
+%%bigquery
+SELECT
+  customer_id,
+  article_id,
+  price,
+  RANK() OVER (PARTITION BY customer_id ORDER BY price DESC) AS price_rank
+FROM h_and_m.transactions_sample
+WHERE t_dat = '2019-01-24';

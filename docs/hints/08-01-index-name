@@ -1,0 +1,6 @@
+%%bigquery
+SELECT
+  index_name, count(article_id) n_articles
+FROM h_and_m.articles
+GROUP BY index_name
+ORDER BY n_articles DESC

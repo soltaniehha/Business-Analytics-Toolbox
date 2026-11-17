@@ -1,0 +1,9 @@
+%%bigquery
+SELECT
+  index_group_name,
+  count(article_id) n_articles,
+  COUNT(DISTINCT index_name) n_index_name, STRING_AGG(DISTINCT index_name) index_name,
+  COUNT(DISTINCT garment_group_name) n_garment_group_name, STRING_AGG(DISTINCT garment_group_name) garment_group_name
+FROM h_and_m.articles
+GROUP BY index_group_name
+ORDER BY n_articles DESC

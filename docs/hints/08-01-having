@@ -1,0 +1,7 @@
+%%bigquery
+SELECT c.customer_id, COUNT(*) AS purchase_count
+FROM h_and_m.customers c
+JOIN h_and_m.transactions_sample t ON c.customer_id = t.customer_id
+WHERE c.age > 30 AND c.club_member_status = 'ACTIVE'
+GROUP BY c.customer_id
+HAVING COUNT(*) > 2;

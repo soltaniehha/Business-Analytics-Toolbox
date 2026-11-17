@@ -1,0 +1,9 @@
+%%bigquery
+SELECT article_id, price, t_dat
+FROM h_and_m.transactions_sample
+WHERE t_dat = '2019-01-24'
+  AND price > (
+    SELECT AVG(price)
+    FROM h_and_m.transactions_sample
+    WHERE t_dat = '2019-01-24'
+  );

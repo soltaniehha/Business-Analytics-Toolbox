@@ -1,0 +1,6 @@
+%%bigquery
+SELECT customer_id, sum(price) revenue
+FROM h_and_m.transactions_sample
+GROUP BY customer_id
+ORDER BY revenue DESC
+LIMIT 10

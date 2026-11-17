@@ -1,0 +1,2 @@
+%%bigquery
+SELECT * FROM h_and_m.articles LIMIT 3

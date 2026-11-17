@@ -1,0 +1,7 @@
+%%bigquery
+SELECT
+  index_group_name, garment_group_name,
+  count(article_id) n_articles,
+FROM h_and_m.articles
+GROUP BY index_group_name, garment_group_name
+ORDER BY n_articles DESC
